@@ -1,52 +1,45 @@
 # 🏏 IPL Data Analysis
 
-Exploratory data analysis on IPL cricket data (2008–2017) using Python, Pandas, NumPy, Matplotlib and Seaborn.
+Exploratory data analysis of IPL cricket data (2008–2019) using Python, Pandas, NumPy, Matplotlib and Seaborn.
 
 ## 📊 Analyses Performed
 
-### Batting Analysis
-- **Top Run Scorers** — All-time leading run scorers with batting first vs chasing split
-- **Chasing vs Batting First** — Batsmen who perform better while chasing vs setting targets
-- **Boundary Percentage** — Batsmen who score the highest % of runs in boundaries (4s and 6s)
+### Batting
+- **Top Run Scorers** — all-time leading run scorers, split into batting first vs chasing
+- **Chasing vs Batting First** — which batsmen score noticeably more when chasing, and which when setting a target
+- **Boundary Percentage** — batsmen who score the highest share of their runs in fours and sixes
 
-### Bowling Analysis
-- **Top Wicket Takers** — All-time leading wicket takers with bowling first vs defending split
+### Bowling
+- **Top Wicket Takers** — all-time leading wicket takers, split into bowling first vs defending
 
-### Team & Match Analysis
-- **Team Win Percentage** — Win rates across all IPL franchises (with data cleaning)
-- **Toss Impact Analysis** — Does winning the toss help? Batting vs fielding first breakdown
-- **Powerplay Score vs Win Probability** — At what powerplay score does win probability exceed 50%?
+### Teams and Matches
+- **Team Win Percentage** — win rates of all franchises (after fixing an inconsistent team name in the data)
+- **Toss Impact** — does winning the toss help, and is batting or fielding first the better choice?
+- **Powerplay Score vs Win Probability** — how a batting-first team's score in the first 6 overs changes its chance of winning
 
 ### Trends
-- **Runs Per Over** — How scoring patterns change across all 20 overs
+- **Runs Per Over** — how scoring changes across the 20 overs
 
 ## 🔍 Key Insights
-- Virat Kohli is the all-time leading run scorer — equally dangerous batting first and chasing
-- SL Malinga leads all bowlers in wicket count — almost perfectly balanced in both innings
-- SP Narine scores 79.70% of his runs in boundaries — highest boundary % among qualified batsmen
-- RV Uthappa is the best chaser — 800 more runs when chasing vs batting first
-- AB de Villiers is the best batting first specialist — 817 more runs when batting first
-- Toss winners only win 51.59% of matches — barely better than a coin flip
-- Teams that field first win 55.79% of matches vs 45.73% when batting first
-- Scoring 55+ in powerplay gives a 70% chance of winning batting first
-- Scoring under 45 in powerplay means you're more likely to lose batting first
+- Virat Kohli is the all-time leading run scorer in the data, followed by Suresh Raina
+- SL Malinga leads all bowlers with 170 wickets, split almost evenly between bowling first (84) and defending (86)
+- SP Narine scores 79.70% of his runs in boundaries, the highest among batsmen with 500+ runs
+- RV Uthappa has the biggest gap in favour of chasing (800 more runs), AB de Villiers the biggest in favour of batting first (817 more)
+- Toss winners win 51.98% of matches, only slightly better than a coin flip
+- After winning the toss, teams that chose to field won 55.94% of their matches vs 45.73% for those that chose to bat
+- Teams batting first win 44.31% of matches overall. A powerplay of 35–55 runs changes little (44–45%), 55–65 lifts it to 56.57%, and 65+ to 71.43% (only 35 matches). Under 35 drops it to 30.25%
+
+## 🧹 Data Cleaning
+- "Rising Pune Supergiant" and "Rising Pune Supergiants" were the same team under two spellings; standardised across `team1`, `team2`, `winner` and `toss_winner`
 
 ## 🛠️ Tools Used
-- Python 3
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- JupyterLab
+Python, Pandas, NumPy, Matplotlib, Seaborn, JupyterLab
 
 ## 📁 Dataset
-IPL dataset sourced from [Kaggle](https://www.kaggle.com/datasets/ramjidoolla/ipl-data-set)
-- `matches.csv` — 756 matches with toss, venue, winner details
-- `deliveries.csv` — 179,078 ball-by-ball records
+[IPL dataset on Kaggle](https://www.kaggle.com/datasets/ramjidoolla/ipl-data-set)
+- `matches.csv` — 756 matches
 - `deliveries.csv` — 179,078 ball-by-ball records
 
-## 🔍 Key Insights
-- Virat Kohli is the all-time leading run scorer in IPL history
-- SL Malinga leads all bowlers in wicket count
-- Teams that choose to field first win 55.79% of the time vs 45.73% when batting first
-- Toss winners only win 51.59% of matches — barely better than a coin flip
+## ▶️ How to Run
+1. Download the dataset from Kaggle and place `matches.csv` and `deliveries.csv` in a `data/` folder
+2. Open `notebooks/ipl_analysis.ipynb` in JupyterLab and run all cells
